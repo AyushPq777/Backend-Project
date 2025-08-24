@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CollabCode - Real-Time Collaborative Editor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">CollabCode</div>
+            <div class="auth-buttons">
+                <button id="loginBtn" class="btn btn-secondary">Sign In</button>
+                <button id="registerBtn" class="btn btn-primary">Sign Up</button>
+                <div id="userInfo" class="hidden">
+                    <span id="username"></span>
+                    <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <section class="hero">
+            <h1>Real-Time Collaborative Code Editor</h1>
+            <p>Code together in real-time with your team. Share your ideas, debug together, and create amazing projects
+                collaboratively.</p>
+            <button id="createRoomBtn" class="btn btn-primary">Start Coding Now</button>
+        </section>
+
+        <section class="features">
+            <div class="feature-card">
+                <h3>Real-Time Collaboration</h3>
+                <p>See changes from other developers as they type. Perfect for pair programming and team projects.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Multiple Language Support</h3>
+                <p>Supports JavaScript, Python, Java, C++, and more with syntax highlighting.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Video & Chat Integration</h3>
+                <p>Integrated video call and chat functionality to communicate while coding.</p>
+            </div>
+        </section>
+
+        <section id="demoSection" class="demo-section hidden">
+            <h2>Live Editor</h2>
+            <div class="editor-controls">
+                <select id="languageSelector">
+                    <option value="javascript">JavaScript</option>
+                    <option value="python">Python</option>
+                    <option value="java">Java</option>
+                    <option value="cpp">C++</option>
+                    <option value="html">HTML</option>
+                    <option value="css">CSS</option>
+                </select>
+                <button id="runCodeBtn" class="btn btn-primary">Run Code</button>
+            </div>
+            <div class="editor-container">
+                <div class="code-editor">
+                    <div class="editor-header">
+                        <span id="editorTitle">JavaScript Editor</span>
+                        <span id="connectionStatus">Connected</span>
+                    </div>
+                    <textarea id="editor">// Welcome to CollabCode!
+// Start coding together with your team
+
+function greeting() {
+  console.log("Hello, Collaborative World!");
+}
+
+greeting();</textarea>
+                </div>
+                <div class="output">
+                    <div class="editor-header">
+                        <span>Output</span>
+                    </div>
+                    <pre id="output">Hello, Collaborative World!</pre>
+                </div>
+            </div>
+            <div class="users-online">
+                <div class="user-dot"></div>
+                <span id="usersCount">1 user online</span>
+            </div>
+        </section>
+
+        <section id="authSection" class="auth-section hidden">
+            <div class="auth-form">
+                <h2 id="authTitle">Sign In</h2>
+                <form id="authForm">
+                    <div id="usernameField" class="form-group hidden">
+                        <label for="username">Username</label>
+                        <input type="text" id="usernameInput" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="emailInput" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="passwordInput" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+                <p id="authSwitch">Don't have an account? <a href="#" id="switchAuth">Sign up</a></p>
+            </div>
+        </section>
+
+        <footer>
+            <p>Built with Node.js, Express, Socket.io, and MongoDB</p>
+        </footer>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
